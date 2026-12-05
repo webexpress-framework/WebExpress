@@ -8,6 +8,8 @@ This glossary explains the key terms of the WebExpress framework in plain langua
 
 **Application** *(WebCore)*: A single WebExpress server can run several independent websites at the same time. An application is one such website, with its own web address prefix, its own map of pages and its own settings. Plugins add their pages and building blocks into the applications they belong to.
 
+**Arrangement** *(WebUI, WebApp)*: An arrangement is how the records of a table or list are ordered, grouped and nested: one sort, one grouping and one hierarchy, each chosen from the options a quickbar offers. It is a view configuration rather than part of the data model, kept per quickbar scope in the `ArrangeRegistry` on the client; for a REST table or list the endpoint declares what it offers in `ConfigureArrange` and arranges the whole result before a page is cut.
+
 **Asset** *(WebCore)*: An asset is a supporting file that a plugin ships inside itself, such as a script, a stylesheet or an image. The asset manager delivers these files to the browser, and they are attached to a page through includes.
 
 **Attribute registration** *(WebCore)*: WebExpress lets a class announce what it is and where it belongs by tagging it with attributes such as `[Section<T>]`, `[Scope<T>]`, `[Cache]` or `[Domain<T>]`. The framework then discovers it automatically. The idea is that behaviour is declared right on the class rather than being wired together by hand somewhere else.
@@ -180,6 +182,18 @@ This glossary explains the key terms of the WebExpress framework in plain langua
 
 **Proximity search** *(WebIndex)*: Proximity search finds terms that occur near one another in indexed text. It uses their positions to constrain the distance between matches instead of requiring only that all terms occur somewhere in the document.
 
+## Q
+
+**Quickbar** *(WebUI, WebApp)*: The quickbar is the bar above a table or list from which a user reshapes the view in a click. It hosts quickfilter, quicksort, quickgroup and quickhierarchy items under one operating concept, keeps the choice per scope and drives every control bound to that scope through `BindQuickbar`. It generalizes the former quickfilter bar.
+
+**Quickfilter** *(WebUI, WebApp)*: A quickfilter item of the quickbar decides which records are visible, such as Starred, Assigned to me or Archived. The active filters live in the `FilterRegistry`; a REST endpoint receives their ids as `f`.
+
+**Quickgroup** *(WebUI, WebApp)*: A quickgroup item of the quickbar splits the records into sections by the value of a field, such as by assignee. A record with several values appears in each group.
+
+**Quickhierarchy** *(WebUI, WebApp)*: A quickhierarchy item of the quickbar shows the records as a tree built from a parent field or from links of one relation type. Ancestors a filter hides stay visible as context, so the path to every match remains intact.
+
+**Quicksort** *(WebUI, WebApp)*: A quicksort item of the quickbar orders the records, such as by update date or priority, and lets the user reverse the direction. A table header takes part in the same order.
+
 ## R
 
 **Request and response** *(WebCore)*: These are the framework's models for an incoming HTTP request, with its parameters, and the typed replies it can return, such as a not found response or a status message.
@@ -262,7 +276,7 @@ This glossary explains the key terms of the WebExpress framework in plain langua
 
 **WQL (WebExpress Query Language)** *(WebIndex)*: WQL is the query language for searching indexed items. A parser turns a WQL text into a plan that filters, sorts and groups the results. WQL text shows up in the browser, for example in search boxes, and is understood and run on the server.
 
-**Writing surface** *(WebApp)*: A writing surface is a control that changes what a ViewState shows rather than only displaying it: a quickfilter, a search or WQL prompt, a form or a comment composer. Bound with `Resource<TResource>()` and `Model(...)`, it writes a value into the shared state and re-queries the resource, so every control that renders that resource re-renders. It is the write counterpart to a ViewState binding, and it is why the `BindSearch` and `BindFilter` control-to-control wires are needed only for a standalone surface. A writing surface keeps its own service islands, because it still loads its own data (filter definitions, suggestions) or submits through its own service.
+**Writing surface** *(WebApp)*: A writing surface is a control that changes what a ViewState shows rather than only displaying it: a quickbar, a search or WQL prompt, a form or a comment composer. Bound with `Resource<TResource>()` and `Model(...)`, it writes a value into the shared state - a quickbar its filters, sort (`orderBy`, `orderDir`), grouping (`groupBy`) and hierarchy (`hierarchy`) - and re-queries the resource, so every control that renders that resource re-renders. It is the write counterpart to a ViewState binding, and it is why the `BindSearch` and `BindQuickbar` control-to-control wires are needed only for a standalone surface. A writing surface keeps its own service islands, because it still loads its own data (filter definitions, suggestions) or submits through its own service.
 
 ---
 
