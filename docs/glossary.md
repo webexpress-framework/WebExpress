@@ -174,7 +174,7 @@ This glossary explains the key terms of the WebExpress framework in plain langua
 
 **Policy** *(WebCore)*: A policy is an access rule attached to an endpoint that decides who is allowed to reach it, for example open to everyone, signed in users only, or system use only.
 
-**Popup notification** *(WebApp)*: This is the channel for brief pop up messages (toasts) that the server pushes to a session over the message queue.
+**Popup notification** *(WebApp)*: This is the channel for brief pop up messages (toasts) that the server pushes to a session over the message queue. A notification may carry an icon in front of its heading (`HeadingIcon`, a symbol of the icon set) and a picture beside its message (`Icon`); client code shows one of its own through the local dispatch of the message queue (`WebExpress.WebApp/docs/js/popupnotification.md`).
 
 **Posting** *(WebIndex)*: A posting connects an indexed term to a document in which it occurs. Posting information lets the reverse index find matching documents and retain occurrence details needed for positional searches.
 

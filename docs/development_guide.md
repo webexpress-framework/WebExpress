@@ -4393,6 +4393,7 @@ Notifications are messages that are displayed to users as pop-up windows. The no
 ║                                               │ Message:String                    │  ║
 ║                                               │ Durability:Int                    │  ║
 ║                                               │ Icon:String                       │  ║
+║                                               │ HeadingIcon:String                │  ║
 ║            ┌──────────────────┐               │ Created:DateTime                  │  ║
 ║            │ <<Enumeration>>  │ 1           1 │ Progress:Int                      │  ║
 ║            │ TypeNotification ◄───────────────┤ TypeNotification:TypeNotification │  ║
@@ -4422,7 +4423,8 @@ The `NotificationManager` is the central class for notifications. The `AddNotifi
 |Message    |No       |The body of the message.
 |Durability |Yes      |The display time in milliseconds. If the number is less than 0, the notification remains active until it is closed by the user.
 |Progress   |Yes      |Instead of the display duration, a progress value from 0 to 100 can be specified. A value less than zero means that no progress is calculated.
-|Icon       |Yes      |A URI that contains an icon.
+|Icon       |Yes      |A URI of a picture shown beside the message, usually of who or what caused the notification.
+|HeadingIcon|Yes      |An icon drawn in front of the heading: a symbolic name of the icon set (for example `triangle-exclamation`) or a css class string. It marks the kind of the notification at a glance; the popup action takes it as `data-wx-{primary|secondary}-heading-icon`.
 |Type       |Yes      |Is the notification type. The following values are supported: Default, Primary, Secondary, Success, Info, Warning, Danger, Dark, Light, White, Transparent
 
 Here is an example to illustrate how the `NotificationManager` functions. Notifications can be added with specific properties such as heading, message, icon, and duration. The following snippet demonstrates how to create a simple welcome notification:
@@ -5973,19 +5975,21 @@ The third option is to display notifications in a pop-up dialog. This is intende
 ```
 ╔PopupNotification═══════════╗
 ║┌Notification──────────────┐║
-║│ Icon Title              ×│║
-║│      Description         │║
+║│ [!] Title               ×│║
+║│ Icon Description         │║
 ║└──────────────────────────┘║
 ║┌Notification──────────────┐║
-║│ Icon Title              ×│║
-║│      Description         │║
+║│ [!] Title               ×│║
+║│ Icon Description         │║
 ║└──────────────────────────┘║
 ║┌Notification──────────────┐║
-║│ Icon Title              ×│║
-║│      Description         │║
+║│ [!] Title               ×│║
+║│ Icon Description         │║
 ║└──────────────────────────┘║
 ╚════════════════════════════╝
 ```
+
+`[!]` is the optional heading icon (`HeadingIcon`), `Icon` the optional picture beside the description.
 
 ### SearchOptions
 
