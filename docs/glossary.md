@@ -186,7 +186,7 @@ This glossary explains the key terms of the WebExpress framework in plain langua
 
 **Quickbar** *(WebUI, WebApp)*: The quickbar is the bar above a table or list from which a user reshapes the view in a click. It hosts quickfilter, quicksort, quickgroup and quickhierarchy items under one operating concept, keeps the choice per scope and drives every control bound to that scope through `BindQuickbar`. It generalizes the former quickfilter bar.
 
-**Quickfilter** *(WebUI, WebApp)*: A quickfilter item of the quickbar decides which records are visible, such as Starred, Assigned to me or Archived. The active filters live in the `FilterRegistry`; a REST endpoint receives their ids as `f`.
+**Quickfilter** *(WebUI, WebApp)*: A quickfilter item of the quickbar decides which records are visible, such as Favorites, Assigned to me or Archived. The active filters live in the `FilterRegistry`; a REST endpoint receives their ids as `f`.
 
 **Quickgroup** *(WebUI, WebApp)*: A quickgroup item of the quickbar splits the records into sections by the value of a field, such as by assignee. A record with several values appears in each group.
 
