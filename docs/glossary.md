@@ -174,7 +174,7 @@ This glossary explains the key terms of the WebExpress framework in plain langua
 
 **Policy** *(WebCore)*: A policy is an access rule attached to an endpoint that decides who is allowed to reach it, for example open to everyone, signed in users only, or system use only.
 
-**Popup notification** *(WebApp)*: This is the channel for brief pop up messages (toasts) that the server pushes to a session over the message queue.
+**Popup notification** *(WebApp)*: This is the channel for brief pop up messages (toasts) that the server pushes to a session over the message queue. A notification may carry an icon in front of its heading (`HeadingIcon`, a symbol of the icon set) and a picture beside its message (`Icon`); client code shows one of its own through the local dispatch of the message queue (`WebExpress.WebApp/docs/js/popupnotification.md`).
 
 **Posting** *(WebIndex)*: A posting connects an indexed term to a document in which it occurs. Posting information lets the reverse index find matching documents and retain occurrence details needed for positional searches.
 
@@ -186,7 +186,7 @@ This glossary explains the key terms of the WebExpress framework in plain langua
 
 **Quickbar** *(WebUI, WebApp)*: The quickbar is the bar above a table or list from which a user reshapes the view in a click. It hosts quickfilter, quicksort, quickgroup and quickhierarchy items under one operating concept, keeps the choice per scope and drives every control bound to that scope through `BindQuickbar`. It generalizes the former quickfilter bar.
 
-**Quickfilter** *(WebUI, WebApp)*: A quickfilter item of the quickbar decides which records are visible, such as Starred, Assigned to me or Archived. The active filters live in the `FilterRegistry`; a REST endpoint receives their ids as `f`.
+**Quickfilter** *(WebUI, WebApp)*: A quickfilter item of the quickbar decides which records are visible, such as Favorites, Assigned to me or Archived. The active filters live in the `FilterRegistry`; a REST endpoint receives their ids as `f`.
 
 **Quickgroup** *(WebUI, WebApp)*: A quickgroup item of the quickbar splits the records into sections by the value of a field, such as by assignee. A record with several values appears in each group.
 

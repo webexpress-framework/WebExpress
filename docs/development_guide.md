@@ -4393,6 +4393,7 @@ Notifications are messages that are displayed to users as pop-up windows. The no
 ║                                               │ Message:String                    │  ║
 ║                                               │ Durability:Int                    │  ║
 ║                                               │ Icon:String                       │  ║
+║                                               │ HeadingIcon:String                │  ║
 ║            ┌──────────────────┐               │ Created:DateTime                  │  ║
 ║            │ <<Enumeration>>  │ 1           1 │ Progress:Int                      │  ║
 ║            │ TypeNotification ◄───────────────┤ TypeNotification:TypeNotification │  ║
@@ -4422,7 +4423,8 @@ The `NotificationManager` is the central class for notifications. The `AddNotifi
 |Message    |No       |The body of the message.
 |Durability |Yes      |The display time in milliseconds. If the number is less than 0, the notification remains active until it is closed by the user.
 |Progress   |Yes      |Instead of the display duration, a progress value from 0 to 100 can be specified. A value less than zero means that no progress is calculated.
-|Icon       |Yes      |A URI that contains an icon.
+|Icon       |Yes      |A URI of a picture shown beside the message, usually of who or what caused the notification.
+|HeadingIcon|Yes      |An icon drawn in front of the heading: a symbolic name of the icon set (for example `triangle-exclamation`) or a css class string. It marks the kind of the notification at a glance; the popup action takes it as `data-wx-{primary|secondary}-heading-icon`.
 |Type       |Yes      |Is the notification type. The following values are supported: Default, Primary, Secondary, Success, Info, Warning, Danger, Dark, Light, White, Transparent
 
 Here is an example to illustrate how the `NotificationManager` functions. Notifications can be added with specific properties such as heading, message, icon, and duration. The following snippet demonstrates how to create a simple welcome notification:
@@ -5196,7 +5198,7 @@ External authentication starts at `GET /api/auth/authorize` with the `applicatio
 
 Personal credential creation uses `POST /api/auth/pat` from an authenticated browser. A request such as `{"lifetimeSeconds":3600,"permissions":["Example.ReadPermission"]}` returns the newly created credential once in the `token` property. `DELETE /api/auth/pat` accepts `{"token":"..."}` and revokes that credential only when it belongs to the current browser identity.
 
-Login, refresh, and callback responses contain `authenticated` and `expiresAt`, never access or refresh token strings. Authentication failures use a generic 401; malformed requests use 400, origin/header failures 403, method errors 405, local login throttling 429, and unavailable external services 503. `POST /api/auth/login` permits ten attempts per minute per observed client IP and server instance (behind a proxy, list it in `Security:TrustedProxies` so the client address is honoured); this rate limit is not shared between instances, so a multi-node deployment should also apply aggregate login throttling at its ingress. The per-account lockout of WebApp's `RestApiSession` login is a separate mechanism, which counts failed attempts in the cluster store (see [Shared state](#shared-state)).
+Login, refresh, and callback responses contain `authenticated` and `expiresAt`, never access or refresh token strings. Authentication failures use a generic 401; malformed requests use 400, origin/header failures 403, method errors 405, local login throttling 429, and unavailable external services 503. `POST /api/auth/login` permits ten attempts per minute per observed client IP (behind a proxy, list it in `Security:TrustedProxies` so the client address is honoured). The attempts are counted in the application's token store, which every instance shares, so the limit holds for the deployment as a whole; each attempt is reserved before the password is checked, so parallel requests cannot pass it either. The per-account lockout of WebApp's `RestApiSession` login is a separate mechanism, which counts failed attempts in the cluster store (see [Shared state](#shared-state)).
 
 The access cookie is `__Host-wx-access`, scoped to `/`. The refresh cookie is `__Secure-wx-refresh`, scoped to `/api/auth/refresh`. Both are Secure, HttpOnly, host-only, and SameSite=Lax. The browser retains the access cookie until the refresh grant expires so logout can still identify an expired grant. This does **not** extend its signed access lifetime: expired access tokens cannot authenticate. One browser cookie pair represents one selected application on a host.
 
@@ -5973,19 +5975,21 @@ The third option is to display notifications in a pop-up dialog. This is intende
 ```
 ╔PopupNotification═══════════╗
 ║┌Notification──────────────┐║
-║│ Icon Title              ×│║
-║│      Description         │║
+║│ [!] Title               ×│║
+║│ Icon Description         │║
 ║└──────────────────────────┘║
 ║┌Notification──────────────┐║
-║│ Icon Title              ×│║
-║│      Description         │║
+║│ [!] Title               ×│║
+║│ Icon Description         │║
 ║└──────────────────────────┘║
 ║┌Notification──────────────┐║
-║│ Icon Title              ×│║
-║│      Description         │║
+║│ [!] Title               ×│║
+║│ Icon Description         │║
 ║└──────────────────────────┘║
 ╚════════════════════════════╝
 ```
+
+`[!]` is the optional heading icon (`HeadingIcon`), `Icon` the optional picture beside the description.
 
 ### SearchOptions
 

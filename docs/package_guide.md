@@ -7,7 +7,7 @@ project (`PackageOutputPath`):
 ```
 src/WebExpress/bin/
 └── Release/
-    ├── WebExpress.<version>.zip     # e.g. WebExpress.2.0.2-alpha.zip
+    ├── WebExpress.<version>.zip     # e.g. WebExpress.2.0.3-alpha.zip
     ├── webexpress.spdx.json         # SBOM of the archive (SPDX 2.2), also inside it
     └── webexpress.spdx.json.sha256
 ```
@@ -163,7 +163,7 @@ If a parameter is missing, the call ends with exit code `1` and a message `*** P
 <?xml version="1.0" encoding="utf-8"?>
 <package>
     <id>WebExpress</id>
-    <version>2.0.2-alpha</version>
+    <version>2.0.3-alpha</version>
     <title>WebExpress</title>
     <authors>webexpress-framework@outlook.com</authors>
     <license>MIT</license>
