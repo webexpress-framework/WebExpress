@@ -332,13 +332,13 @@ and that another web site triggers in a signed-in visitor's browser are refused.
 |----------------------------------|---------------------------------------------------------------------------
 |`ContentSecurityPolicy`           |Replaces the built-in content security policy. `{nonce}` is replaced by the per-response value that marks the server's own inline scripts. An empty value switches the header off.
 |`ContentSecurityPolicyReportOnly` |`true` only reports violations in the browser console instead of blocking – useful for trying out a new policy.
-|`HstsMaxAge`                      |How many seconds browsers remember to use https only. Default one year; `0` switches HSTS off.
+|`HstsMaxAge`                      |How many seconds browsers remember to use https only. Default one year; `0` switches HSTS off. Sent over https only; behind a proxy that terminates TLS, list the proxy in `TrustedProxies`.
 |`HstsIncludeSubDomains`           |`true` extends HSTS to every subdomain. Off by default.
 |`CookieSameSite`                  |The `SameSite` attribute of cookies: `Lax` (the default), `Strict` or `None`.
 |`Headers`                         |Further response headers by name. A value replaces a built-in header, an empty value removes it, an unknown name is added.
 |`CsrfProtection`                  |`false` switches off the check against requests triggered by other sites. Only do that if you know why.
 |`TrustedOrigins`                  |Further origins, e.g. `https://portal.example.org`, allowed to send requests that change data – needed when a proxy rewrites the host name.
-|`TrustedProxies`                  |The addresses (`10.0.0.5`) or ranges (`172.16.0.0/12`) of your reverse proxies. Their `X-Forwarded-For` header is then trusted as the visitor's address, so per-visitor limits such as the sign-in throttle work behind a proxy.
+|`TrustedProxies`                  |The addresses (`10.0.0.5`) or ranges (`172.16.0.0/12`) of your reverse proxies. Their `X-Forwarded-For` header is then trusted as the visitor's address, so per-visitor limits such as the sign-in throttle work behind a proxy. Their `X-Forwarded-Proto` header tells whether the visitor came over https, which decides whether HSTS is sent.
 |`DetailedErrors`                  |`true` shows the technical details of an internal error on the error page. For development only.
 
 ```json
