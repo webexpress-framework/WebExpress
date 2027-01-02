@@ -27,9 +27,12 @@
     // Https endpoints serve HTTP/3 (QUIC over UDP) next to HTTP/1.1 and HTTP/2 whenever the OS
     // provides QUIC (Windows 11 / Server 2022, Linux with libmsquic); open the UDP port as well.
     // "Protocols": "Http1AndHttp2" keeps them off UDP.
+    // MaxRequestBodySize is the upload limit in bytes. An upload is held in memory while it is
+    // processed, so raise it only as far as the applications need; the value leaves room for a
+    // plugin package of 100 MB.
     "Kestrel": {
       "MaxConcurrentConnections": 300,
-      "MaxRequestBodySize": 3000000000,
+      "MaxRequestBodySize": 110000000,
       "MaxRequestHeadersTotalSize": 65536
     },
 

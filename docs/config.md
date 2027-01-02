@@ -243,7 +243,9 @@ Without it, sign-in is refused with the message *Configure WebExpress:Authentica
 
 > **Important:** The `webexpress.settings.json` shipped with WebExpress contains an `Authentication`
 > block for local development: its signing key is public (it is part of the source code) and
-> `RequireHttps` is `false`. Replace both before the server is reachable by anyone else.
+> `RequireHttps` is `false`. Replace both before the server is reachable by anyone else. With
+> `RequireHttps` set to `true` the public key is refused and nobody can sign in; with `false` the
+> log warns when an endpoint can be reached from other machines.
 
 |Name                                 |What it means
 |-------------------------------------|---------------------------------------------------------------------------
@@ -446,6 +448,21 @@ fine; raise them if your applications need to accept large uploads.
 |`MaxResponseBufferSize`            |65,536 bytes (64 KB)      |Size of the buffer used while sending a response, in bytes.
 |`MaxRequestLineSize`               |8,192 bytes (8 KB)        |The largest first line of a request (method and address), in bytes.
 
+#### Limiting uploads
+
+`MaxRequestBodySize` is the upload limit of the whole server. The shipped settings file sets it to
+110,000,000 bytes, which leaves room for a plugin package of 100 MB. A larger request is answered
+with `413 Payload Too Large`.
+
+An upload is held in memory as a whole while it is processed – together with a copy of each file in
+it, so about two to three times its size. Plan with the largest upload times the number of visitors
+who may upload at once before you raise the value. About 2 GB is the most a request can carry,
+whatever the setting says. The server takes a body into memory only after it found the address and
+checked that the visitor may use it; the sign-in addresses (`/api/auth/…`) accept no more than 16 KB.
+
+The limit of one form belongs to the form: `MaxFileSize` and `AcceptFile` / `Accept` of the upload
+controls are checked in the browser and again on the server.
+
 ### How long the server waits
 
 |Name                    |Default     |What it controls 
@@ -457,14 +474,14 @@ fine; raise them if your applications need to accept large uploads.
 
 |Name                             |Default |What it controls
 |---------------------------------|--------|-----------------------------------------------------------------
-|`AllowSynchronousIO`             |`true`  |Allows the server to read and write request data in a step-by-step manner, which WebExpress relies on. Leave as `true` unless you know you need otherwise.
+|`AllowSynchronousIO`             |`false` |Allows an application to read and write request data in a blocking manner. WebExpress itself does not need it, and a slow visitor can hold up the server with it. Leave as `false` unless a plugin requires it.
 |`AllowResponseHeaderCompression` |`true`  |Allows response headers to be compressed.
-|`AddServerHeader`                |`true`  |Whether responses announce that they come from this server. Set to `false` to reveal a little less about your setup.
+|`AddServerHeader`                |`false` |Whether responses announce which server software sent them. Leave as `false` to reveal a little less about your setup.
 
 ```json
 "Kestrel": {
   "MaxConcurrentConnections": 300,
-  "MaxRequestBodySize": 3000000000,
+  "MaxRequestBodySize": 110000000,
   "MaxRequestHeadersTotalSize": 65536,
   "AddServerHeader": false,
   "MaxConcurrentUpgradedConnections": 1000,
@@ -607,7 +624,7 @@ allows large uploads, uses US English, signs visitors in and carries a setting f
     // Advanced and optional: only needed to change the server defaults
     "Kestrel": {
       "MaxConcurrentConnections": 300,
-      "MaxRequestBodySize": 3000000000,
+      "MaxRequestBodySize": 110000000,
       "MaxRequestHeadersTotalSize": 65536,
       "AddServerHeader": false
     },
